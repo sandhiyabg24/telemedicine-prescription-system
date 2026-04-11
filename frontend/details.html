@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prescription Details</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html" class="brand">Telemedicine Portal</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+    </nav>
+  </div>
+
+  <div class="page-top">
+    <div class="card-wide">
+      <h2>Prescription Details</h2>
+
+      <!-- Non-editable fields -->
+      <div class="field-row"><span class="field-label">Prescription ID</span><span class="field-value" id="dispPrescriptionId"></span></div>
+      <div class="field-row"><span class="field-label">Patient ID</span><span class="field-value" id="dispPatientId"></span></div>
+      <div class="field-row"><span class="field-label">Patient Name</span><span class="field-value" id="dispPatientName"></span></div>
+      <div class="field-row"><span class="field-label">Doctor</span><span class="field-value" id="dispDoctorName"></span></div>
+      <div class="field-row"><span class="field-label">Diagnosis</span><span class="field-value" id="dispDiagnosis"></span></div>
+      <div class="field-row"><span class="field-label">Created On</span><span class="field-value" id="dispCreatedAt"></span></div>
+      <div class="field-row"><span class="field-label">Status</span><span class="field-value"><span id="dispStatus" class="badge"></span></span></div>
+
+      <hr class="divider">
+      <h3>Medicines Prescribed</h3>
+      <table class="med-table">
+        <thead>
+          <tr><th>Medicine</th><th>Dosage</th><th>Duration</th></tr>
+        </thead>
+        <tbody id="medicineBody"></tbody>
+      </table>
+
+      <hr class="divider">
+      <h3>Update Allowed Fields</h3>
+
+      <!-- Warning shown when status is not open -->
+      <div class="alert alert-warning" id="editBlockAlert" style="display:none;">
+        <span class="alert-icon">&#9888;</span>
+        <span id="editBlockMsg"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="followUpDate">Follow-Up Date</label>
+        <input type="date" id="followUpDate">
+      </div>
+
+      <div class="form-group">
+        <label for="pharmacyPreference">Pharmacy Preference</label>
+        <input type="text" id="pharmacyPreference" placeholder="e.g. Apollo Pharmacy">
+      </div>
+
+      <button class="btn btn-primary" id="updateBtn" onclick="updatePrescription()">Update Prescription</button>
+      <a href="search.html" class="btn btn-secondary">← New Search</a>
+    </div>
+  </div>
+
+</body>
+</html>

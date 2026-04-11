@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search Prescription</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="navbar">
+    <a href="index.html" class="brand">Telemedicine Portal</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+    </nav>
+  </div>
+
+  <div class="page-center">
+    <div class="card">
+      <h2>Search Prescription</h2>
+      <p class="subtitle">Enter your Prescription ID and Patient ID to view records.</p>
+
+      <div class="form-group">
+        <label for="prescriptionId">Prescription ID</label>
+        <input type="text" id="prescriptionId" placeholder="e.g. RX001">
+        <span class="error-msg" id="errPrescriptionId">Prescription ID is required.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="patientId">Patient ID</label>
+        <input type="text" id="patientId" placeholder="e.g. PAT001">
+        <span class="error-msg" id="errPatientId">Patient ID is required.</span>
+      </div>
+
+      <div class="spinner" id="searchSpinner"></div>
+      <button class="btn btn-primary" id="searchBtn" onclick="searchPrescription()">Search</button>
+      <a href="index.html" class="btn btn-secondary">← Back to Home</a>
+    </div>
+  </div>
+
+</body>
+</html>
